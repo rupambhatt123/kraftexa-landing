@@ -28,6 +28,7 @@ export default function Footer({
 
   const resolvedLogo = data.logo || logo || "/logo.webp";
   const lestowUrl = data.poweredByUrl || poweredByHref;
+  const cleanPhone = data.phone.replace(/[^\d+]/g, "");
 
   const renderCopyright = () => {
     const match = data.copyright.match(/Powered By Lestow\.?/i);
@@ -156,19 +157,25 @@ export default function Footer({
                 <span>{data.address}</span>
               </div>
 
-              <div className="flex items-center gap-2.5 lg:gap-[0.7vw]">
-                <div className="w-8 h-8 lg:w-[2.1vw] lg:h-[2.1vw] rounded-lg bg-[#FDECE2] flex items-center justify-center text-[#0D2B45] shrink-0 [&>svg]:w-4 [&>svg]:h-4">
+              <a
+                href={`tel:${cleanPhone}`}
+                className="flex items-center gap-2.5 lg:gap-[0.7vw] hover:text-[#F27A24] transition-colors group"
+              >
+                <div className="w-8 h-8 lg:w-[2.1vw] lg:h-[2.1vw] rounded-lg bg-[#FDECE2] flex items-center justify-center text-[#0D2B45] group-hover:bg-[#F27A24] group-hover:text-white transition-colors shrink-0 [&>svg]:w-4 [&>svg]:h-4">
                   <Phone />
                 </div>
                 <span>{data.phone}</span>
-              </div>
+              </a>
 
-              <div className="flex items-center gap-2.5 lg:gap-[0.7vw]">
-                <div className="w-8 h-8 lg:w-[2.1vw] lg:h-[2.1vw] rounded-lg bg-[#FDECE2] flex items-center justify-center text-[#0D2B45] shrink-0 [&>svg]:w-4 [&>svg]:h-4">
+              <a
+                href={`mailto:${data.email}`}
+                className="flex items-center gap-2.5 lg:gap-[0.7vw] hover:text-[#F27A24] transition-colors group break-all"
+              >
+                <div className="w-8 h-8 lg:w-[2.1vw] lg:h-[2.1vw] rounded-lg bg-[#FDECE2] flex items-center justify-center text-[#0D2B45] group-hover:bg-[#F27A24] group-hover:text-white transition-colors shrink-0 [&>svg]:w-4 [&>svg]:h-4">
                   <Mail />
                 </div>
                 <span>{data.email}</span>
-              </div>
+              </a>
             </div>
           </div>
         </div>
