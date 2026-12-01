@@ -1,69 +1,111 @@
-import Image from "next/image";
+import React from "react";
+import rawWebsiteData from "@/data/kraftexaWebsiteData.json";
+import { WebsiteData } from "@/types/websiteData";
+import Hero from "@/components/Hero";
+import AboutSection from "@/components/AboutSection";
+import ServicesSection from "@/components/ServicesSection";
+import ProductsSection from "@/components/ProductsSection";
+import IndustriesSection from "@/components/IndustrySection";
+import TestimonialsSection from "@/components/Testimonials";
+import ContactSection from "@/components/ContactSection";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+const websiteData = rawWebsiteData as WebsiteData;
+
+export default function HomePage() {
+  const { common, categories } = websiteData;
+  const packagingCategory = categories.Packaging;
+  const pageComponents =
+    packagingCategory.templateComponents["template-1"].pages.home.components;
+  const sections = packagingCategory.sections;
+
+  const renderSection = (key: string, componentName: string) => {
+    switch (key) {
+      case "HeroSection":
+        if (componentName === "KraftexaHero1") {
+          return (
+            <Hero
+              key={`${key}-${componentName}`}
+              data={sections.HeroSection.variants.KraftexaHero1}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          );
+        }
+        return null;
+
+      case "About":
+        if (componentName === "KraftexaAbout1") {
+          return (
+            <AboutSection
+              key={`${key}-${componentName}`}
+              data={sections.About.variants.KraftexaAbout1}
+              brandName={common.brandName}
+            />
+          );
+        }
+        return null;
+
+      case "Services":
+        if (componentName === "KraftexaServices1") {
+          return (
+            <ServicesSection
+              key={`${key}-${componentName}`}
+              data={sections.Services.variants.KraftexaServices1}
+            />
+          );
+        }
+        return null;
+
+      case "Products":
+        if (componentName === "KraftexaProducts1") {
+          return (
+            <ProductsSection
+              key={`${key}-${componentName}`}
+              data={sections.Products.variants.KraftexaProducts1}
+            />
+          );
+        }
+        return null;
+
+      case "Industries":
+        if (componentName === "KraftexaIndustries1") {
+          return (
+            <IndustriesSection
+              key={`${key}-${componentName}`}
+              data={sections.Industries.variants.KraftexaIndustries1}
+            />
+          );
+        }
+        return null;
+
+      case "Testimonials":
+        if (componentName === "KraftexaTestimonials1") {
+          return (
+            <TestimonialsSection
+              key={`${key}-${componentName}`}
+              data={sections.Testimonials.variants.KraftexaTestimonials1}
+            />
+          );
+        }
+        return null;
+
+      case "ContactPage":
+        if (componentName === "KraftexaContact1") {
+          return (
+            <ContactSection
+              key={`${key}-${componentName}`}
+              data={sections.ContactPage.variants.KraftexaContact1}
+            />
+          );
+        }
+        return null;
+
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <main className="flex-1">
+      {pageComponents.map((item) => renderSection(item.key, item.component))}
+    </main>
   );
 }

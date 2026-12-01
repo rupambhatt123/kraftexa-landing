@@ -1,0 +1,402 @@
+{
+  "common": {
+    "siteName": "KRAFTEXA",
+    "brandName": "KRAFTEXA",
+    "tagline": "PAPER & PACKAGING",
+    "socialLinks": {
+      "facebook": "https://facebook.com",
+      "instagram": "https://instagram.com",
+      "linkedin": "https://linkedin.com",
+      "twitter": "https://twitter.com"
+    }
+  },
+  "categories": {
+    "Packaging": {
+      "templateComponents": {
+        "template-1": {
+          "shared": {
+            "Header": "KraftexaHeader1",
+            "Footer": "KraftexaFooter1"
+          },
+          "pages": {
+            "home": {
+              "components": [
+                { "key": "HeroSection", "component": "KraftexaHero1" },
+                { "key": "About", "component": "KraftexaAbout1" },
+                { "key": "Services", "component": "KraftexaServices1" },
+                { "key": "Products", "component": "KraftexaProducts1" },
+                { "key": "Industries", "component": "KraftexaIndustries1" },
+                { "key": "Testimonials", "component": "KraftexaTestimonials1" },
+                { "key": "ContactPage", "component": "KraftexaContact1" }
+              ]
+            }
+          }
+        }
+      },
+      "sections": {
+        "Header": {
+          "variants": {
+            "KraftexaHeader1": {
+              "logo": "/logo.webp",
+              "logoAlt": "Kraftexa Paper & Packaging Logo",
+              "navLinks": [
+                { "title": "Home", "path": "#home", "active": true },
+                { "title": "About Us", "path": "#about", "active": false },
+                { "title": "Services", "path": "#services", "active": false },
+                { "title": "Products", "path": "#products", "active": false },
+                { "title": "Industry We Serve", "path": "#industries", "active": false },
+                { "title": "Testimonials", "path": "#testimonials", "active": false }
+              ],
+              "ctaButton": {
+                "text": "Contact Us",
+                "path": "#contact"
+              }
+            }
+          }
+        },
+        "HeroSection": {
+          "variants": {
+            "KraftexaHero1": {
+              "badge": "PAPER & PACKAGING EXPERTS",
+              "titleLine1": "Innovative Packaging",
+              "titleLine2": "Solutions for",
+              "titleHighlight": "Every Business",
+              "description": "Custom, sustainable, and high-quality paper packaging designed to protect your products and strengthen your brand.",
+              "backgroundImage": "/hero.webp",
+              "backgroundAlt": "Packaging designer working on custom box layout",
+              "showcaseCards": [
+                {
+                  "id": 1,
+                  "title": "Custom Corrugated Boxes",
+                  "src": "/hero1.webp",
+                  "bgClass": "bg-[#244763]"
+                },
+                {
+                  "id": 2,
+                  "title": "Eco Paper Bags",
+                  "src": "/hero2.webp",
+                  "bgClass": "bg-[#F6E5D8]"
+                },
+                {
+                  "id": 3,
+                  "title": "Branded Paper Cups",
+                  "src": "/hero3.webp",
+                  "bgClass": "bg-[#CBD5E1]"
+                }
+              ]
+            }
+          }
+        },
+        "About": {
+          "variants": {
+            "KraftexaAbout1": {
+              "badge": "ABOUT US",
+              "titleLine1": "Reliable Paper &",
+              "titleHighlight": "Packaging Partner",
+              "description": "At KRAFTEXA, we deliver high-quality, sustainable, and innovative paper and packaging solutions for businesses across diverse industries. With a focus on quality, customization, and eco-friendly practices, we help brands pack, protect, and present their products better.",
+              "topImage": {
+                "src": "/s3.webp",
+                "alt": "Industrial Kraft Paper Rolls"
+              },
+              "bottomImage": {
+                "src": "/a2.webp",
+                "alt": "Sustainable Kraft Boxes, Bag and Cup"
+              },
+              "pillars": [
+                {
+                  "id": "quality",
+                  "label": "Premium Quality",
+                  "icon": "layers"
+                },
+                {
+                  "id": "sustainable",
+                  "label": "Sustainable Solutions",
+                  "icon": "leaf"
+                },
+                {
+                  "id": "custom",
+                  "label": "Custom Packaging",
+                  "icon": "box"
+                }
+              ]
+            }
+          }
+        },
+        "Services": {
+          "variants": {
+            "KraftexaServices1": {
+              "badge": "OUR SERVICES",
+              "title": "Comprehensive Paper &",
+              "titleHighlight": "Packaging Solutions",
+              "description": "A complete range of paper and packaging services designed to meet your business needs with quality, customization, and sustainability.",
+              "items": [
+                {
+                  "id": "custom-packaging",
+                  "title": "Custom Packaging",
+                  "description": "Tailored packaging solutions that fit your product perfectly.",
+                  "image": "/a2.webp",
+                  "icon": "package-open"
+                },
+                {
+                  "id": "paper-products",
+                  "title": "Paper Products",
+                  "description": "Wide range of high-quality paper for diverse applications.",
+                  "image": "/hero1.webp",
+                  "icon": "layers"
+                },
+                {
+                  "id": "corrugated-packaging",
+                  "title": "Corrugated Packaging",
+                  "description": "Strong, durable, and lightweight corrugated boxes for safe transit.",
+                  "image": "/s3.webp",
+                  "icon": "box"
+                },
+                {
+                  "id": "printed-packaging",
+                  "title": "Printed Packaging",
+                  "description": "Attractive and brand-focused printed packaging that stands out.",
+                  "image": "/hero2.webp",
+                  "icon": "bag"
+                },
+                {
+                  "id": "eco-friendly-solutions",
+                  "title": "Eco-Friendly Solutions",
+                  "description": "Sustainable and recyclable packaging for a greener tomorrow.",
+                  "image": "/hero3.webp",
+                  "icon": "leaf"
+                },
+                {
+                  "id": "protective-packaging",
+                  "title": "Protective Packaging",
+                  "description": "Reliable packaging designed to keep your products safe and secure.",
+                  "image": "/s6.webp",
+                  "icon": "layers"
+                },
+                {
+                  "id": "bulk-packaging",
+                  "title": "Bulk Packaging",
+                  "description": "Cost-effective, high-volume packaging solutions for growing businesses.",
+                  "image": "/s7.webp",
+                  "icon": "bulk"
+                },
+                {
+                  "id": "packaging-consultation",
+                  "title": "Packaging Consultation",
+                  "description": "Expert guidance to choose the right materials, design, and packaging strategy.",
+                  "image": "/a2.webp",
+                  "icon": "gear"
+                }
+              ]
+            }
+          }
+        },
+        "Products": {
+          "variants": {
+            "KraftexaProducts1": {
+              "badge": "OUR PRODUCTS",
+              "title": "Our Paper &",
+              "titleHighlight": "Packaging Products",
+              "description": "A wide range of high-quality, durable, and eco-friendly paper and packaging solutions for diverse industry needs.",
+              "items": [
+                {
+                  "id": "corrugated-boxes",
+                  "title": "Corrugated Boxes",
+                  "image": "/s6.webp",
+                  "icon": "box"
+                },
+                {
+                  "id": "paper-bags",
+                  "title": "Paper Bags",
+                  "image": "/hero2.webp",
+                  "icon": "bag"
+                },
+                {
+                  "id": "food-packaging",
+                  "title": "Food Packaging",
+                  "image": "/a2.webp",
+                  "icon": "utensils"
+                },
+                {
+                  "id": "packaging-papers-rolls",
+                  "title": "Packaging Papers & Rolls",
+                  "image": "/s7.webp",
+                  "icon": "roll"
+                },
+                {
+                  "id": "custom-packaging",
+                  "title": "Custom Packaging",
+                  "image": "/s3.webp",
+                  "icon": "layers"
+                }
+              ]
+            }
+          }
+        },
+        "Industries": {
+          "variants": {
+            "KraftexaIndustries1": {
+              "badge": "INDUSTRIES WE SERVE",
+              "title": "Packaging Solutions for",
+              "titleHighlight": "Diverse Industries",
+              "description": "We serve a wide range of industries with reliable, customized, and sustainable paper and packaging solutions.",
+              "items": [
+                {
+                  "id": "retail-ecommerce",
+                  "title": "Retail & E-commerce",
+                  "image": "/a2.webp",
+                  "icon": "cart"
+                },
+                {
+                  "id": "food-beverage",
+                  "title": "Food & Beverage",
+                  "image": "/s6.webp",
+                  "icon": "utensils"
+                },
+                {
+                  "id": "pharma-healthcare",
+                  "title": "Pharma & Healthcare",
+                  "image": "/s7.webp",
+                  "icon": "pill"
+                },
+                {
+                  "id": "manufacturing-industrial",
+                  "title": "Manufacturing & Industrial",
+                  "image": "/hero3.webp",
+                  "icon": "factory"
+                },
+                {
+                  "id": "fmcg-consumer-goods",
+                  "title": "FMCG & Consumer Goods",
+                  "image": "/hero2.webp",
+                  "icon": "leaf"
+                },
+                {
+                  "id": "logistics-transportation",
+                  "title": "Logistics & Transportation",
+                  "image": "/a2.webp",
+                  "icon": "truck"
+                },
+                {
+                  "id": "electronics-appliances",
+                  "title": "Electronics & Appliances",
+                  "image": "/s6.webp",
+                  "icon": "laptop"
+                },
+                {
+                  "id": "gifting-corporate",
+                  "title": "Gifting & Corporate",
+                  "image": "/s3.webp",
+                  "icon": "gift"
+                }
+              ]
+            }
+          }
+        },
+        "Testimonials": {
+          "variants": {
+            "KraftexaTestimonials1": {
+              "badge": "TESTIMONIALS",
+              "title": "What Our",
+              "titleHighlight": "Clients Say",
+              "description": "Trusted by businesses across industries for durable, sustainable, and timely packaging delivery.",
+              "reviews": [
+                {
+                  "id": 1,
+                  "rating": 5,
+                  "quote": "We are extremely satisfied with the quality and consistency of their paper and packaging solutions. Their team is responsive, professional, and always delivers on time.",
+                  "name": "David Miller",
+                  "role": "PROCUREMENT MANAGER",
+                  "avatar": "/t1.webp"
+                },
+                {
+                  "id": 2,
+                  "rating": 5,
+                  "quote": "The packaging solutions are innovative, durable, and eco-friendly — exactly what our brand needed. A reliable partner for all our packaging requirements.",
+                  "name": "Sarah Thompson",
+                  "role": "BRAND MANAGER",
+                  "avatar": "/t2.webp"
+                }
+              ]
+            }
+          }
+        },
+        "ContactPage": {
+          "variants": {
+            "KraftexaContact1": {
+              "badge": "CONTACT US",
+              "titleLine1": "Get in Touch",
+              "titleHighlight": "With Us",
+              "description": "Have a question or need a customized packaging solution? We’re here to help. Reach out to our team today.",
+              "info": {
+                "location": {
+                  "label": "Our Location",
+                  "value": "123 Industrial Area, New York, NY 10001, USA"
+                },
+                "phone": {
+                  "label": "Call Us",
+                  "display": "+1 000 000 000",
+                  "href": "tel:+1000000000"
+                },
+                "email": {
+                  "label": "Email Us",
+                  "display": "info@xyz.com",
+                  "href": "mailto:info@kraftexa.com"
+                }
+              },
+              "form": {
+                "title": "Send Us a Message",
+                "submitButtonText": "Submit Message",
+                "successMessage": "Thank you! Your message has been sent to Kraftexa.",
+                "placeholders": {
+                  "name": "Your Name",
+                  "email": "Your Email",
+                  "phone": "Your Phone",
+                  "service": "Select Service",
+                  "message": "Your Message"
+                },
+                "serviceOptions": [
+                  "Custom Packaging",
+                  "Paper Products",
+                  "Corrugated Packaging",
+                  "Printed Packaging",
+                  "Eco-Friendly Solutions",
+                  "Protective Packaging",
+                  "Bulk Packaging",
+                  "Packaging Consultation"
+                ]
+              }
+            }
+          }
+        },
+"Footer": {
+  "variants": {
+    "KraftexaFooter1": {
+      "logo": "/logo.webp",
+      "about": "Reliable, sustainable, and customized paper and packaging solutions for diverse industry needs.",
+      "quickLinksTitle": "Quick Links",
+      "quickLinks": [
+        { "title": "Home", "path": "#home" },
+        { "title": "About Us", "path": "#about" },
+        { "title": "Services", "path": "#services" },
+        { "title": "Products", "path": "#products" }
+      ],
+      "industriesTitle": "Industries",
+      "industries": [
+        { "title": "Retail & E-commerce", "path": "#industries" },
+        { "title": "Food & Beverage", "path": "#industries" },
+        { "title": "Pharma & Healthcare", "path": "#industries" },
+        { "title": "Manufacturing", "path": "#industries" }
+      ],
+      "contactTitle": "Get in Touch",
+      "address": "123 Industrial Area, New York, NY 10001, USA",
+      "phone": "+1000000000",
+      "email": "info@xyz.com",
+      "copyright": "© 2026 KRAFTEXA. All Rights Reserved. Powered By Lestow.",
+      "poweredByUrl": "https://lestow.com"
+    }
+  }
+}
+      }
+    }
+  }
+}
