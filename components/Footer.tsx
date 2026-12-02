@@ -57,9 +57,9 @@ export default function Footer({
   return (
     <footer className="w-full bg-[#FAFBFD] border-t border-slate-200/80 pt-10 sm:pt-12 lg:pt-[2.4vw] pb-6 sm:pb-8 lg:pb-[1.6vw]">
       <div className="w-full px-4 sm:px-8 lg:px-[3.2vw]">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-[1.8vw] pb-7 sm:pb-9 lg:pb-[2vw] border-b border-slate-200">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-4 gap-y-6 sm:gap-8 lg:gap-[1.8vw] pb-7 sm:pb-9 lg:pb-[2vw] border-b border-slate-200">
           {/* Brand Summary */}
-          <div className="lg:col-span-4 pr-0 lg:pr-[1vw]">
+          <div className="col-span-2 lg:col-span-4 pr-0 lg:pr-[1vw]">
             <Link
               href="#home"
               className="inline-flex items-center gap-2.5 sm:gap-3 mb-3 lg:mb-[0.8vw] group"
@@ -100,9 +100,9 @@ export default function Footer({
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-2 lg:border-l lg:border-slate-200 lg:pl-[1.6vw]">
-            <h3 className="font-serif text-lg sm:text-xl lg:text-[1.3vw] font-bold text-[#0D2B45] mb-1.5 lg:mb-[0.4vw]">
+          {/* Quick Links (Side-by-side left on mobile) */}
+          <div className="col-span-1 lg:col-span-2 lg:border-l lg:border-slate-200 lg:pl-[1.6vw]">
+            <h3 className="font-serif text-base sm:text-xl lg:text-[1.3vw] font-bold text-[#0D2B45] mb-1.5 lg:mb-[0.4vw]">
               {data.quickLinksTitle}
             </h3>
             <span className="block h-[2.5px] w-9 lg:w-[2.4vw] bg-[#F27A24] mb-3.5 lg:mb-[1vw]" />
@@ -121,9 +121,9 @@ export default function Footer({
             </ul>
           </div>
 
-          {/* Industries */}
-          <div className="lg:col-span-3 lg:border-l lg:border-slate-200 lg:pl-[1.6vw]">
-            <h3 className="font-serif text-lg sm:text-xl lg:text-[1.3vw] font-bold text-[#0D2B45] mb-1.5 lg:mb-[0.4vw]">
+          {/* Industries (Side-by-side right on mobile) */}
+          <div className="col-span-1 lg:col-span-3 border-l border-slate-200 pl-3.5 sm:pl-5 lg:pl-[1.6vw]">
+            <h3 className="font-serif text-base sm:text-xl lg:text-[1.3vw] font-bold text-[#0D2B45] mb-1.5 lg:mb-[0.4vw]">
               {data.industriesTitle}
             </h3>
             <span className="block h-[2.5px] w-9 lg:w-[2.4vw] bg-[#F27A24] mb-3.5 lg:mb-[1vw]" />
@@ -132,9 +132,9 @@ export default function Footer({
                 <li key={ind.title}>
                   <a
                     href={ind.path}
-                    className="inline-flex items-center gap-1.5 text-[#2D3748] hover:text-[#F27A24] text-xs sm:text-sm lg:text-[0.92vw] transition-colors"
+                    className="inline-flex items-start sm:items-center gap-1.5 text-[#2D3748] hover:text-[#F27A24] text-xs sm:text-sm lg:text-[0.92vw] transition-colors"
                   >
-                    <ChevronRight className="w-3.5 h-3.5 text-[#F27A24] shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#F27A24] shrink-0 mt-0.5 sm:mt-0" />
                     <span>{ind.title}</span>
                   </a>
                 </li>
@@ -143,7 +143,7 @@ export default function Footer({
           </div>
 
           {/* Get in Touch */}
-          <div className="lg:col-span-3 lg:border-l lg:border-slate-200 lg:pl-[1.6vw]">
+          <div className="col-span-2 lg:col-span-3 lg:border-l lg:border-slate-200 lg:pl-[1.6vw]">
             <h3 className="font-serif text-lg sm:text-xl lg:text-[1.3vw] font-bold text-[#0D2B45] mb-1.5 lg:mb-[0.4vw]">
               {data.contactTitle}
             </h3>

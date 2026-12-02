@@ -43,27 +43,30 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${jakarta.variable}`}
+      className={`${playfair.variable} ${jakarta.variable} scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-white text-[#0D2B45] antialiased [font-family:var(--font-jakarta),ui-sans-serif,system-ui,sans-serif] [&_h1]:[font-family:var(--font-playfair),Georgia,serif] [&_h2]:[font-family:var(--font-playfair),Georgia,serif] [&_h3]:[font-family:var(--font-playfair),Georgia,serif]">
-        {headerVariant === "KraftexaHeader1" && (
-          <Navbar
-            data={sections.Header.variants.KraftexaHeader1}
-            brandName={common.brandName}
-            tagline={common.tagline}
-          />
-        )}
+      <body className="min-h-screen flex flex-col bg-[#FAFBFD] text-[#0D2B45] antialiased overflow-x-hidden [font-family:var(--font-jakarta),ui-sans-serif,system-ui,sans-serif] [&_h1]:[font-family:var(--font-playfair),Georgia,serif] [&_h2]:[font-family:var(--font-playfair),Georgia,serif] [&_h3]:[font-family:var(--font-playfair),Georgia,serif]">
+        <div className="w-full max-w-[1440px] mx-auto min-h-screen flex flex-col bg-white shadow-[0_0_40px_rgba(13,43,69,0.04)]">
+          {headerVariant === "KraftexaHeader1" && (
+            <Navbar
+              data={sections.Header.variants.KraftexaHeader1}
+              brandName={common.brandName}
+              tagline={common.tagline}
+            />
+          )}
 
-        <div className="flex-1">{children}</div>
+          <div className="flex-1">{children}</div>
 
-        {footerVariant === "KraftexaFooter1" && (
-          <Footer
-            data={sections.Footer.variants.KraftexaFooter1}
-            brandName={common.brandName}
-            tagline={common.tagline}
-          />
-        )}
+          {footerVariant === "KraftexaFooter1" && (
+            <Footer
+              data={sections.Footer.variants.KraftexaFooter1}
+              brandName={common.brandName}
+              tagline={common.tagline}
+            />
+          )}
+        </div>
       </body>
     </html>
   );
 }
+

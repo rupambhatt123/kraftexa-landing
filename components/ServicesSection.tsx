@@ -43,33 +43,32 @@ function renderServiceIcon(icon: ServiceIconType) {
   }
 }
 
-// Uniform shape for every card photo (same frame, aspect ratio, and soft edge merge)
 const PHOTO_SHAPE_CLASS =
   "rounded-2xl lg:rounded-[1vw] overflow-hidden bg-[#FDF9F6]";
 
 function ServiceCard({ service }: { service: ServiceItemData }) {
   return (
-    <div className="group relative bg-white rounded-2xl lg:rounded-[1vw] border-2 border-[#E9ECF0] overflow-hidden min-h-[195px] sm:min-h-[205px] lg:min-h-0 lg:h-[14.2vw] shadow-[0_2px_10px_rgba(15,42,71,0.05)] hover:shadow-[0_12px_30px_rgba(15,42,71,0.12)] transition-shadow duration-300 w-full">
-      {/* Text column with balanced inner padding */}
-      <div className="relative z-20 h-full flex flex-col p-5 sm:p-5 lg:p-[1.25vw]">
-        <div className="w-11 h-11 sm:w-12 sm:h-12 lg:w-[3.4vw] lg:h-[3.4vw] rounded-xl lg:rounded-[0.9vw] bg-[#FDEBDD] flex items-center justify-center shrink-0 text-[#0D2B45] [&>svg]:w-5 [&>svg]:h-5 sm:[&>svg]:w-6 sm:[&>svg]:h-6 lg:[&>svg]:w-[1.8vw] lg:[&>svg]:h-[1.8vw]">
+    <div className="group relative bg-white rounded-2xl lg:rounded-[1vw] border-2 border-[#E9ECF0] overflow-hidden min-h-[210px] sm:min-h-[220px] lg:min-h-[15.2vw] h-full shadow-[0_2px_10px_rgba(15,42,71,0.05)] hover:shadow-[0_12px_30px_rgba(15,42,71,0.12)] transition-shadow duration-300 w-full flex flex-col justify-between">
+      {/* Text column with safe right clearance so text never overflows */}
+      <div className="relative z-20 flex flex-col p-4 sm:p-5 lg:p-[1.2vw] pr-[42%] sm:pr-[43%] lg:pr-[42%]">
+        <div className="w-10 h-10 sm:w-11 sm:h-11 lg:w-[3.1vw] lg:h-[3.1vw] rounded-xl lg:rounded-[0.85vw] bg-[#FDEBDD] flex items-center justify-center shrink-0 text-[#0D2B45] [&>svg]:w-5 [&>svg]:h-5 lg:[&>svg]:w-[1.6vw] lg:[&>svg]:h-[1.6vw]">
           {renderServiceIcon(service.icon)}
         </div>
 
-        <h3 className="font-serif text-base sm:text-lg lg:text-[1.32vw] font-bold text-[#0D2B45] leading-[1.15] mt-3 lg:mt-[0.8vw] max-w-[56%] lg:max-w-[52%]">
+        <h3 className="font-serif text-sm sm:text-base lg:text-[1.22vw] font-bold text-[#0D2B45] leading-[1.2] mt-2.5 lg:mt-[0.7vw] break-words">
           {service.title}
         </h3>
 
-        <span className="block h-[2.5px] w-6 lg:h-[0.15vw] lg:w-[1.8vw] bg-[#F26B21] mt-2 mb-2 lg:mt-[0.55vw] lg:mb-[0.5vw]" />
+        <span className="block h-[2.5px] w-6 lg:h-[0.15vw] lg:w-[1.8vw] bg-[#F26B21] mt-1.5 mb-1.5 lg:mt-[0.45vw] lg:mb-[0.45vw] shrink-0" />
 
-        <p className="text-xs lg:text-[0.86vw] text-[#2D3748] leading-snug lg:leading-[1.35] max-w-[52%] lg:max-w-[46%]">
+        <p className="text-[11px] sm:text-xs lg:text-[0.82vw] text-[#2D3748] leading-snug lg:leading-[1.4] break-words line-clamp-4">
           {service.description}
         </p>
       </div>
 
-      {/* Uniform-shape photo frame in every card */}
+      {/* Uniform-shape photo frame anchored cleanly without overlapping text */}
       <div
-        className={`pointer-events-none select-none absolute right-2.5 bottom-2.5 lg:right-[0.75vw] lg:bottom-[0.75vw] w-[38%] sm:w-[40%] lg:w-[42%] aspect-[4/3] ${PHOTO_SHAPE_CLASS}`}
+        className={`pointer-events-none select-none absolute right-2.5 bottom-2.5 lg:right-[0.75vw] lg:bottom-[0.75vw] w-[36%] sm:w-[37%] lg:w-[38%] aspect-[4/3] ${PHOTO_SHAPE_CLASS}`}
       >
         <img
           src={service.image}
@@ -195,6 +194,7 @@ export default function ServicesSection({ data }: ServicesSectionProps) {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: (idx % 4) * 0.07 }}
               whileHover={reduce ? undefined : { y: -4 }}
+              className="h-full"
             >
               <ServiceCard service={service} />
             </motion.div>
@@ -204,3 +204,4 @@ export default function ServicesSection({ data }: ServicesSectionProps) {
     </section>
   );
 }
+
