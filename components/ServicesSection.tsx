@@ -43,32 +43,31 @@ function renderServiceIcon(icon: ServiceIconType) {
   }
 }
 
-const PHOTO_SHAPE_CLASS =
-  "rounded-2xl lg:rounded-[1vw] overflow-hidden bg-[#FDF9F6]";
+const PHOTO_SHAPE_CLASS = "rounded-2xl overflow-hidden bg-[#FDF9F6]";
 
 function ServiceCard({ service }: { service: ServiceItemData }) {
   return (
-    <div className="group relative bg-white rounded-2xl lg:rounded-[1vw] border-2 border-[#E9ECF0] overflow-hidden min-h-[210px] sm:min-h-[220px] lg:min-h-[15.2vw] h-full shadow-[0_2px_10px_rgba(15,42,71,0.05)] hover:shadow-[0_12px_30px_rgba(15,42,71,0.12)] transition-shadow duration-300 w-full flex flex-col justify-between">
+    <div className="group relative bg-white rounded-2xl border-2 border-[#E9ECF0] overflow-hidden min-h-[215px] sm:min-h-[225px] lg:min-h-[235px] h-full shadow-[0_2px_10px_rgba(15,42,71,0.05)] hover:shadow-[0_12px_30px_rgba(15,42,71,0.12)] transition-shadow duration-300 w-full flex flex-col justify-between">
       {/* Text column with safe right clearance so text never overflows */}
-      <div className="relative z-20 flex flex-col p-4 sm:p-5 lg:p-[1.2vw] pr-[42%] sm:pr-[43%] lg:pr-[42%]">
-        <div className="w-10 h-10 sm:w-11 sm:h-11 lg:w-[3.1vw] lg:h-[3.1vw] rounded-xl lg:rounded-[0.85vw] bg-[#FDEBDD] flex items-center justify-center shrink-0 text-[#0D2B45] [&>svg]:w-5 [&>svg]:h-5 lg:[&>svg]:w-[1.6vw] lg:[&>svg]:h-[1.6vw]">
+      <div className="relative z-20 flex flex-col p-4 sm:p-5 pr-[42%] sm:pr-[43%]">
+        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#FDEBDD] flex items-center justify-center shrink-0 text-[#0D2B45] [&>svg]:w-5 [&>svg]:h-5">
           {renderServiceIcon(service.icon)}
         </div>
 
-        <h3 className="font-serif text-sm sm:text-base lg:text-[1.22vw] font-bold text-[#0D2B45] leading-[1.2] mt-2.5 lg:mt-[0.7vw] break-words">
+        <h3 className="font-serif text-sm sm:text-base font-bold text-[#0D2B45] leading-[1.2] mt-2.5 break-words">
           {service.title}
         </h3>
 
-        <span className="block h-[2.5px] w-6 lg:h-[0.15vw] lg:w-[1.8vw] bg-[#F26B21] mt-1.5 mb-1.5 lg:mt-[0.45vw] lg:mb-[0.45vw] shrink-0" />
+        <span className="block h-[2.5px] w-6 bg-[#F26B21] mt-1.5 mb-1.5 shrink-0" />
 
-        <p className="text-[11px] sm:text-xs lg:text-[0.82vw] text-[#2D3748] leading-snug lg:leading-[1.4] break-words line-clamp-4">
+        <p className="text-xs leading-snug text-[#2D3748] break-words line-clamp-4">
           {service.description}
         </p>
       </div>
 
       {/* Uniform-shape photo frame anchored cleanly without overlapping text */}
       <div
-        className={`pointer-events-none select-none absolute right-2.5 bottom-2.5 lg:right-[0.75vw] lg:bottom-[0.75vw] w-[36%] sm:w-[37%] lg:w-[38%] aspect-[4/3] ${PHOTO_SHAPE_CLASS}`}
+        className={`pointer-events-none select-none absolute right-2.5 bottom-2.5 w-[36%] sm:w-[37%] aspect-[4/3] ${PHOTO_SHAPE_CLASS}`}
       >
         <img
           src={service.image}
@@ -106,7 +105,7 @@ export default function ServicesSection({ data }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="relative w-full overflow-hidden bg-[#FCFCFD] scroll-mt-24 py-10 sm:py-12 lg:py-[2.2vw] lg:min-h-[calc(100vh-6rem)] lg:flex lg:items-center"
+      className="relative w-full overflow-hidden bg-[#FCFCFD] scroll-mt-24 py-12 sm:py-14 lg:py-20"
     >
       {/* Soft background wash */}
       <div
@@ -114,29 +113,29 @@ export default function ServicesSection({ data }: ServicesSectionProps) {
         className="absolute inset-0 pointer-events-none select-none bg-gradient-to-b from-white via-[#FBFBFC] to-[#F6F7F9]"
       />
 
-      <div className="relative z-10 w-full px-4 sm:px-8 lg:px-[3.2vw]">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* ---------- Header ---------- */}
         <motion.div
           initial={{ opacity: 0, y: reduce ? 0 : 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-center mx-auto mb-7 sm:mb-9 lg:mb-[1.8vw]"
+          className="text-center mx-auto mb-8 sm:mb-10"
         >
-          <div className="flex items-center justify-center gap-3 sm:gap-4 lg:gap-[2.4vw] mb-2.5 sm:mb-3 lg:mb-[0.8vw]">
-            <span className="h-[2px] w-10 sm:w-14 lg:w-[6.5vw] bg-[#F26B21]" />
-            <span className="text-[11px] sm:text-xs lg:text-[1.15vw] font-bold tracking-[0.28em] lg:tracking-[0.38em] text-[#0D2B45] uppercase whitespace-nowrap">
+          <div className="flex items-center justify-center gap-3 sm:gap-4 mb-3">
+            <span className="h-[2px] w-10 sm:w-16 bg-[#F26B21]" />
+            <span className="text-xs font-bold tracking-[0.28em] text-[#0D2B45] uppercase whitespace-nowrap">
               {data.badge}
             </span>
-            <span className="h-[2px] w-10 sm:w-14 lg:w-[6.5vw] bg-[#F26B21]" />
+            <span className="h-[2px] w-10 sm:w-16 bg-[#F26B21]" />
           </div>
 
-          <h2 className="font-serif text-[1.75rem] sm:text-4xl lg:text-[3.1vw] font-bold text-[#0D2B45] leading-[1.14] tracking-tight mb-2 sm:mb-2.5 lg:mb-[0.65vw]">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0D2B45] leading-[1.15] tracking-tight mb-2.5">
             {data.title}{" "}
             <span className="text-[#F26B21]">{data.titleHighlight}</span>
           </h2>
 
-          <p className="text-[#2D3748] text-xs sm:text-sm lg:text-[1.05vw] leading-relaxed lg:leading-[1.5] max-w-2xl lg:max-w-[62vw] mx-auto">
+          <p className="text-[#2D3748] text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
             {data.description}
           </p>
         </motion.div>
@@ -185,7 +184,7 @@ export default function ServicesSection({ data }: ServicesSectionProps) {
         </div>
 
         {/* ---------- Tablet & Desktop: 4 x 2 grid ---------- */}
-        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-x-[1.3vw] lg:gap-y-[1.1vw]">
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {items.map((service, idx) => (
             <motion.div
               key={service.id}

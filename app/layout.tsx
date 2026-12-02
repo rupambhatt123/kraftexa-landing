@@ -46,7 +46,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${jakarta.variable} scroll-smooth`}
     >
       <body className="min-h-screen flex flex-col bg-[#FAFBFD] text-[#0D2B45] antialiased overflow-x-hidden [font-family:var(--font-jakarta),ui-sans-serif,system-ui,sans-serif] [&_h1]:[font-family:var(--font-playfair),Georgia,serif] [&_h2]:[font-family:var(--font-playfair),Georgia,serif] [&_h3]:[font-family:var(--font-playfair),Georgia,serif]">
-        <div className="w-full max-w-[1440px] mx-auto min-h-screen flex flex-col bg-white shadow-[0_0_40px_rgba(13,43,69,0.04)]">
+        <div className="w-full max-w-[1440px] mx-auto min-h-screen flex flex-col bg-white">
           {headerVariant === "KraftexaHeader1" && (
             <Navbar
               data={sections.Header.variants.KraftexaHeader1}
@@ -55,7 +55,7 @@ export default function RootLayout({
             />
           )}
 
-          <div className="flex-1">{children}</div>
+          <main className="flex-1 w-full">{children}</main>
 
           {footerVariant === "KraftexaFooter1" && (
             <Footer
@@ -69,4 +69,3 @@ export default function RootLayout({
     </html>
   );
 }
-
